@@ -49,7 +49,7 @@ mvn -pl com.yahoo.ycsb:core -am clean package -Dmaven.test.skip=true
 ```
 #### 编写 obkv ycsb 客户端
 客户端我们已经完成了, 复制附录代码至 ``
-src/test/java/com/alipay/oceanbase/hbase/util/``.
+src/main/java/com/alipay/oceanbase/hbase/util/``.
 
 接着就是编写我们 obkv ycsb 客户端. 在根目录下运行如下命令:
 ```
