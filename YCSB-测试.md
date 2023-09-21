@@ -112,7 +112,8 @@ workload 的配置是YCSB本身所携带的, 更多关于workload的描述可见
 ``` shell
 ./bin/ycsb run ob-hbase -P workloads/your_workload -s -threads 10 -p hbase.oceanbase.paramURL="$config_server_url" \
     -p hbase.oceanbase.fullUserName="$userName@tenantName#clusterName" -p base.oceanbase.password="$your_pwd" \
-    -p hbase.oceanbase.sysUserName="sys" -p hbase.oceanbase.sysPassword="$your_sys_pwd"
+    -p hbase.oceanbase.sysUserName="sys" -p hbase.oceanbase.sysPassword="$your_sys_pwd" \
+    -p hbase.oceanbase.table="$tableName" -p hbase.oceanbase.columnFamily="$cf"
 ```
 更多关于脚本的信息可以参考 [Running-a-Workload](https://github.com/brianfrankcooper/YCSB/wiki/Running-a-Workload)
 
