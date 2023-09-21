@@ -118,7 +118,7 @@ workload 的配置是YCSB本身所携带的, 更多关于workload的描述可见
 运行脚本位于 YCSB 文件夹下的 ``YCSB/bin`` 目录下, 我们只需通过脚本执行命令即可, 需要注意的是我们需要把 OBKV YCSB Client的参数通过命令行输入的形式带入, 这里写一个例子:
 ``` shell
 ./bin/ycsb run ob-hbase -P workloads/your_workload -s -threads 10 -p hbase.oceanbase.paramURL="$config_server_url" \
-    -p hbase.oceanbase.fullUserName="$userName@tenantName#clusterName" -p base.oceanbase.password="$your_pwd" \
+    -p hbase.oceanbase.fullUserName="$userName@tenantName#clusterName" -p hbase.oceanbase.password="$your_pwd" \
     -p hbase.oceanbase.sysUserName="sys" -p hbase.oceanbase.sysPassword="$your_sys_pwd" \
     -p hbase.oceanbase.table="$tableName" -p hbase.oceanbase.columnFamily="$cf"
 ```
