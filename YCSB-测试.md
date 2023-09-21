@@ -78,6 +78,9 @@ git checkout 0.12.0
 ```
 YCSB/ob-hbase-binding/lib/obkv-hbase-client-0.1.3-SNAPSHOT-jar-with-dependencies.jar
 ```
+#### YCSB文件夹内修改
+1. 将根目录下的`pom.xml`文件更名为`pom.xml.backup`
+2. 把我们在上面打包好的`core-0.12.0.jar`传入根目录下的`lib`文件夹(需自行创建)内
 
 至此, 所有的准备工作已经完成, 后续就可以进行测试了.
 
@@ -108,7 +111,7 @@ workload 的配置是YCSB本身所携带的, 更多关于workload的描述可见
 执行什么操作或者是多少数据量都是由workload决定的, 当然你也可以通过其他方式(比如命令行一个一个输入)来传参数.
 
 ### 如何运行
-首先将根目录下的`pom.xml`文件更名为`pom.xml.backup`, 运行脚本位于 YCSB 文件夹下的 ``YCSB/bin`` 目录下, 我们只需通过脚本执行命令即可, 需要注意的是我们需要把 OBKV YCSB Client的参数通过命令行输入的形式带入, 这里写一个例子:
+运行脚本位于 YCSB 文件夹下的 ``YCSB/bin`` 目录下, 我们只需通过脚本执行命令即可, 需要注意的是我们需要把 OBKV YCSB Client的参数通过命令行输入的形式带入, 这里写一个例子:
 ``` shell
 ./bin/ycsb run ob-hbase -P workloads/your_workload -s -threads 10 -p hbase.oceanbase.paramURL="$config_server_url" \
     -p hbase.oceanbase.fullUserName="$userName@tenantName#clusterName" -p base.oceanbase.password="$your_pwd" \
