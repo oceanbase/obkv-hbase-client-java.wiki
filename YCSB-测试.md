@@ -74,9 +74,9 @@ git checkout 0.12.0
 }
 ```
 #### 导入OBKV YCSB 客户端
-根据上一步填写的客户端名称, 在根目录下创建文件夹 ``ob-hbase-binding/lib/``, 同时将客户端放入, 结构应该如下:
+根据上一步填写的客户端名称, 在根目录下创建文件夹 ``ob-binding/lib/``, 同时将客户端放入, 结构应该如下:
 ```
-YCSB/ob-hbase-binding/lib/obkv-hbase-client-0.1.3-SNAPSHOT-jar-with-dependencies.jar
+YCSB/ob-binding/lib/obkv-hbase-client-0.1.3-SNAPSHOT-jar-with-dependencies.jar
 ```
 #### YCSB文件夹内修改
 1. 将根目录下的`pom.xml`文件更名为`pom.xml.backup`
@@ -136,7 +136,7 @@ workload 的配置是YCSB本身所携带的, 更多关于workload的描述可见
  * %%
  * Copyright (C) 2022 OceanBase Group
  * %%
- * OBKV HBase Client Framework  is licensed under Mulan PSL v2.
+ * OBKV HBase Client Framework is licensed under Mulan PSL v2.
  * You can use this software according to the terms and conditions of the Mulan PSL v2.
  * You may obtain a copy of Mulan PSL v2 at:
  *          http://license.coscl.org.cn/MulanPSL2
