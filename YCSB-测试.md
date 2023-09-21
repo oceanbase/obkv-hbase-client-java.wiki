@@ -110,9 +110,9 @@ workload 的配置是YCSB本身所携带的, 更多关于workload的描述可见
 ### 如何运行
 首先将根目录下的`pom.xml`文件更名为`pom.xml.backup`, 运行脚本位于 YCSB 文件夹下的 ``YCSB/bin`` 目录下, 我们只需通过脚本执行命令即可, 需要注意的是我们需要把 OBKV YCSB Client的参数通过命令行输入的形式带入, 这里写一个例子:
 ``` shell
-./bin/ycsb run ob-hbase -P workloads/your_workload -s -threads 10 -p hbase.oceanbase.paramURL=config_server_url \
-    -p hbase.oceanbase.fullUserName=userName@tenantName#clusterName -p base.oceanbase.password=your_pwd \
-    -p hbase.oceanbase.sysUserName=sys -p hbase.oceanbase.sysPassword=your_sys_pwd
+./bin/ycsb run ob-hbase -P workloads/your_workload -s -threads 10 -p hbase.oceanbase.paramURL="$config_server_url" \
+    -p hbase.oceanbase.fullUserName="$userName@tenantName#clusterName" -p base.oceanbase.password="$your_pwd" \
+    -p hbase.oceanbase.sysUserName="sys" -p hbase.oceanbase.sysPassword="$your_sys_pwd"
 ```
 更多关于脚本的信息可以参考 [Running-a-Workload](https://github.com/brianfrankcooper/YCSB/wiki/Running-a-Workload)
 
