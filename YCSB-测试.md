@@ -81,6 +81,10 @@ YCSB/ob-hbase-binding/lib/obkv-hbase-client-0.1.3-SNAPSHOT-jar-with-dependencies
 #### YCSB文件夹内修改
 1. 将根目录下的`pom.xml`文件更名为`pom.xml.backup`
 2. 把我们在上面打包好的`core-0.12.0.jar`传入根目录下的`lib`文件夹(需自行创建)内
+3. 执行指令下载相关包
+```
+sudo wget https://repo1.maven.org/maven2/org/apache/htrace/htrace-core4/4.1.0-incubating/htrace-core4-4.1.0-incubating.jar
+```
 
 至此, 所有的准备工作已经完成, 后续就可以进行测试了.
 
