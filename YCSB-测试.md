@@ -184,10 +184,14 @@ public class YcsbBench extends DB {
             "param url is blank!");
         Preconditions.checkArgument(isNotBlank(props.getProperty(HBASE_OCEANBASE_FULL_USER_NAME)),
             "full user name is blank!");
+        Preconditions.checkArgument(isNotBlank(props.getProperty(HBASE_OCEANBASE_SYS_USER_NAME)),
+            "full user name is blank!");
         Configuration conf = new Configuration();
         conf.set(HBASE_OCEANBASE_PARAM_URL, props.getProperty(HBASE_OCEANBASE_PARAM_URL));
         conf.set(HBASE_OCEANBASE_FULL_USER_NAME, props.getProperty(HBASE_OCEANBASE_FULL_USER_NAME));
         conf.set(HBASE_OCEANBASE_PASSWORD, props.getProperty(HBASE_OCEANBASE_PASSWORD));
+        conf.set(HBASE_OCEANBASE_SYS_USER_NAME, props.getProperty(HBASE_OCEANBASE_SYS_USER_NAME));
+        conf.set(HBASE_OCEANBASE_SYS_PASSWORD, props.getProperty(HBASE_OCEANBASE_SYS_PASSWORD));
         try {
             ohTable = new OHTable(conf, table);
         } catch (Exception e) {
