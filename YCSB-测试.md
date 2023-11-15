@@ -164,6 +164,7 @@ import static org.apache.commons.lang.StringUtils.isNotBlank;
 public class YcsbBench extends DB {
     public static final String COLUMN_FAMILY = "hbase.oceanbase.columnFamily";
     public static final String TABLE         = "hbase.oceanbase.table";
+    pub
     private String             columnFamily;
     private byte[]             columnFamilyBytes;
     private String             table;
@@ -178,28 +179,28 @@ public class YcsbBench extends DB {
         Properties props = getProperties();
         columnFamily = props.getProperty(COLUMN_FAMILY);
         table = props.getProperty(TABLE);
-        Preconditions.checkArgument(isNotBlank(props.getProperty(COLUMN_FAMILY)),
-            "columnFamily is blank!");
-        Preconditions.checkArgument(isNotBlank(props.getProperty(TABLE)), "table is blank!");
-        Preconditions.checkArgument(isNotBlank(props.getProperty(HBASE_OCEANBASE_PARAM_URL)),
-            "param url is blank!");
-        Preconditions.checkArgument(isNotBlank(props.getProperty(HBASE_OCEANBASE_FULL_USER_NAME)),
-            "full user name is blank!");
-        Preconditions.checkArgument(isNotBlank(props.getProperty(HBASE_OCEANBASE_SYS_USER_NAME)),
-            "full user name is blank!");
         Configuration conf = new Configuration();
         conf.set(HBASE_OCEANBASE_PARAM_URL, props.getProperty(HBASE_OCEANBASE_PARAM_URL));
         conf.set(HBASE_OCEANBASE_FULL_USER_NAME, props.getProperty(HBASE_OCEANBASE_FULL_USER_NAME));
         conf.set(HBASE_OCEANBASE_PASSWORD, props.getProperty(HBASE_OCEANBASE_PASSWORD));
         conf.set(HBASE_OCEANBASE_SYS_USER_NAME, props.getProperty(HBASE_OCEANBASE_SYS_USER_NAME));
         conf.set(HBASE_OCEANBASE_SYS_PASSWORD, props.getProperty(HBASE_OCEANBASE_SYS_PASSWORD));
+        conf.set(HBASE_OCEANBASE_ODP_ADDR, props.getProperty(HBASE_OCEANBASE_ODP_ADDR));
+        if (props.getProperty(HBASE_OCEANBASE_ODP_PORT) != null) {
+            conf.setInt(HBASE_OCEANBASE_ODP_PORT, Integer.parseInt(props.getProperty(HBASE_OCEANBASE_ODP_PORT)));
+        }
+        if (props.getProperty(HBASE_OCEANBASE_ODP_MODE) != null) {
+            conf.setBoolean(HBASE_OCEANBASE_ODP_MODE, Boolean.parseBoolean(props.getProperty(HBASE_OCEANBASE_ODP_MODE)));
+        }
+        conf.set(HBASE_OCEANBASE_DATABASE, props.getProperty(HBASE_OCEANBASE_DATABASE));
+
         try {
             ohTable = new OHTable(conf, table);
         } catch (Exception e) {
             throw new DBException(e);
         }
         if ((getProperties().getProperty("debug") != null)
-            && (getProperties().getProperty("debug").compareTo("true") == 0)) {
+                && (getProperties().getProperty("debug").compareTo("true") == 0)) {
             debug = true;
         }
         columnFamilyBytes = Bytes.toBytes(columnFamily);
