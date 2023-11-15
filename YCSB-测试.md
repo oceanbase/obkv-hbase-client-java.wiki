@@ -190,6 +190,8 @@ public class YcsbBench extends DB {
         }
         if (props.getProperty(HBASE_OCEANBASE_ODP_MODE) != null) {
             conf.setBoolean(HBASE_OCEANBASE_ODP_MODE, Boolean.parseBoolean(props.getProperty(HBASE_OCEANBASE_ODP_MODE)));
+        } else {
+            conf.setBoolean(HBASE_OCEANBASE_ODP_MODE, false);
         }
         conf.set(HBASE_OCEANBASE_DATABASE, props.getProperty(HBASE_OCEANBASE_DATABASE));
 
