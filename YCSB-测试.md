@@ -164,7 +164,6 @@ import static org.apache.commons.lang.StringUtils.isNotBlank;
 public class YcsbBench extends DB {
     public static final String COLUMN_FAMILY = "hbase.oceanbase.columnFamily";
     public static final String TABLE         = "hbase.oceanbase.table";
-    pub
     private String             columnFamily;
     private byte[]             columnFamilyBytes;
     private String             table;
