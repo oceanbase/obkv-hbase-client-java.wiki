@@ -180,6 +180,11 @@ public class YcsbBench extends DB {
         table = props.getProperty(TABLE);
         boolean odpMode = false;
         Configuration conf = new Configuration();
+
+        Preconditions.checkArgument(isNotBlank(props.getProperty(COLUMN_FAMILY)), "columnFamily is blank!");
+        Preconditions.checkArgument(isNotBlank(props.getProperty(TABLE)), "table is blank!");
+        Preconditions.checkArgument(isNotBlank(props.getProperty(HBASE_OCEANBASE_FULL_USER_NAME)), "full user name is blank!");
+
         if (props.getProperty(HBASE_OCEANBASE_ODP_MODE) != null) {
             odpMode = Boolean.parseBoolean(props.getProperty(HBASE_OCEANBASE_ODP_MODE));
         }
@@ -187,11 +192,16 @@ public class YcsbBench extends DB {
             conf.setBoolean(HBASE_OCEANBASE_ODP_MODE, true);
             conf.set(HBASE_OCEANBASE_FULL_USER_NAME, props.getProperty(HBASE_OCEANBASE_FULL_USER_NAME));
             conf.set(HBASE_OCEANBASE_PASSWORD, props.getProperty(HBASE_OCEANBASE_PASSWORD));
+            Preconditions.checkArgument(isNotBlank(props.getProperty(HBASE_OCEANBASE_ODP_ADDR)), "odp addr is blank!");
             conf.set(HBASE_OCEANBASE_ODP_ADDR, props.getProperty(HBASE_OCEANBASE_ODP_ADDR));
+            Preconditions.checkArgument(isNotBlank(props.getProperty(HBASE_OCEANBASE_ODP_PORT)), "odp port is blank!");
             conf.setInt(HBASE_OCEANBASE_ODP_PORT, Integer.parseInt(props.getProperty(HBASE_OCEANBASE_ODP_PORT)));
+            Preconditions.checkArgument(isNotBlank(props.getProperty(HBASE_OCEANBASE_DATABASE)), "database name is blank!");
             conf.set(HBASE_OCEANBASE_DATABASE, props.getProperty(HBASE_OCEANBASE_DATABASE));
         } else {
-            conf.set(HBASE_OCEANBASE_PARAM_URL, props.getProperty(HBASE_OCEANBASE_PARAM_URL));        
+            Preconditions.checkArgument(isNotBlank(props.getProperty(HBASE_OCEANBASE_PARAM_URL)), "param url is blank!");
+            conf.set(HBASE_OCEANBASE_PARAM_URL, props.getProperty(HBASE_OCEANBASE_PARAM_URL));
+            Preconditions.checkArgument(isNotBlank(props.getProperty(HBASE_OCEANBASE_SYS_USER_NAME)), "sys name is blank!");
             conf.set(HBASE_OCEANBASE_SYS_USER_NAME, props.getProperty(HBASE_OCEANBASE_SYS_USER_NAME));
             conf.set(HBASE_OCEANBASE_SYS_PASSWORD, props.getProperty(HBASE_OCEANBASE_SYS_PASSWORD));
             conf.set(HBASE_OCEANBASE_FULL_USER_NAME, props.getProperty(HBASE_OCEANBASE_FULL_USER_NAME));
