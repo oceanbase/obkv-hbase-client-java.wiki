@@ -150,6 +150,7 @@ workload 的配置是YCSB本身所携带的, 更多关于workload的描述可见
 package com.alipay.oceanbase.hbase.util;
 
 import com.alipay.oceanbase.hbase.OHTable;
+import com.alipay.oceanbase.rpc.property.Property;
 import com.yahoo.ycsb.*;
 import org.apache.hadoop.conf.Configuration;
 import org.apache.hadoop.hbase.KeyValue;
@@ -181,31 +182,49 @@ public class YcsbBench extends DB {
         boolean odpMode = false;
         Configuration conf = new Configuration();
 
-        Preconditions.checkArgument(isNotBlank(props.getProperty(COLUMN_FAMILY)), "columnFamily is blank!");
+        Preconditions.checkArgument(isNotBlank(props.getProperty(COLUMN_FAMILY)),
+            "columnFamily is blank!");
         Preconditions.checkArgument(isNotBlank(props.getProperty(TABLE)), "table is blank!");
-        Preconditions.checkArgument(isNotBlank(props.getProperty(HBASE_OCEANBASE_FULL_USER_NAME)), "full user name is blank!");
+        Preconditions.checkArgument(isNotBlank(props.getProperty(HBASE_OCEANBASE_FULL_USER_NAME)),
+            "full user name is blank!");
 
         if (props.getProperty(HBASE_OCEANBASE_ODP_MODE) != null) {
             odpMode = Boolean.parseBoolean(props.getProperty(HBASE_OCEANBASE_ODP_MODE));
         }
         if (odpMode) {
             conf.setBoolean(HBASE_OCEANBASE_ODP_MODE, true);
-            conf.set(HBASE_OCEANBASE_FULL_USER_NAME, props.getProperty(HBASE_OCEANBASE_FULL_USER_NAME));
+            conf.set(HBASE_OCEANBASE_FULL_USER_NAME,
+                props.getProperty(HBASE_OCEANBASE_FULL_USER_NAME));
             conf.set(HBASE_OCEANBASE_PASSWORD, props.getProperty(HBASE_OCEANBASE_PASSWORD));
-            Preconditions.checkArgument(isNotBlank(props.getProperty(HBASE_OCEANBASE_ODP_ADDR)), "odp addr is blank!");
+            Preconditions.checkArgument(isNotBlank(props.getProperty(HBASE_OCEANBASE_ODP_ADDR)),
+                "odp addr is blank!");
             conf.set(HBASE_OCEANBASE_ODP_ADDR, props.getProperty(HBASE_OCEANBASE_ODP_ADDR));
-            Preconditions.checkArgument(isNotBlank(props.getProperty(HBASE_OCEANBASE_ODP_PORT)), "odp port is blank!");
-            conf.setInt(HBASE_OCEANBASE_ODP_PORT, Integer.parseInt(props.getProperty(HBASE_OCEANBASE_ODP_PORT)));
-            Preconditions.checkArgument(isNotBlank(props.getProperty(HBASE_OCEANBASE_DATABASE)), "database name is blank!");
+            Preconditions.checkArgument(isNotBlank(props.getProperty(HBASE_OCEANBASE_ODP_PORT)),
+                "odp port is blank!");
+            conf.setInt(HBASE_OCEANBASE_ODP_PORT,
+                Integer.parseInt(props.getProperty(HBASE_OCEANBASE_ODP_PORT)));
+            Preconditions.checkArgument(isNotBlank(props.getProperty(HBASE_OCEANBASE_DATABASE)),
+                "database name is blank!");
             conf.set(HBASE_OCEANBASE_DATABASE, props.getProperty(HBASE_OCEANBASE_DATABASE));
         } else {
-            Preconditions.checkArgument(isNotBlank(props.getProperty(HBASE_OCEANBASE_PARAM_URL)), "param url is blank!");
+            Preconditions.checkArgument(isNotBlank(props.getProperty(HBASE_OCEANBASE_PARAM_URL)),
+                "param url is blank!");
             conf.set(HBASE_OCEANBASE_PARAM_URL, props.getProperty(HBASE_OCEANBASE_PARAM_URL));
-            Preconditions.checkArgument(isNotBlank(props.getProperty(HBASE_OCEANBASE_SYS_USER_NAME)), "sys name is blank!");
-            conf.set(HBASE_OCEANBASE_SYS_USER_NAME, props.getProperty(HBASE_OCEANBASE_SYS_USER_NAME));
+            Preconditions.checkArgument(
+                isNotBlank(props.getProperty(HBASE_OCEANBASE_SYS_USER_NAME)), "sys name is blank!");
+            conf.set(HBASE_OCEANBASE_SYS_USER_NAME,
+                props.getProperty(HBASE_OCEANBASE_SYS_USER_NAME));
             conf.set(HBASE_OCEANBASE_SYS_PASSWORD, props.getProperty(HBASE_OCEANBASE_SYS_PASSWORD));
-            conf.set(HBASE_OCEANBASE_FULL_USER_NAME, props.getProperty(HBASE_OCEANBASE_FULL_USER_NAME));
+            conf.set(HBASE_OCEANBASE_FULL_USER_NAME,
+                props.getProperty(HBASE_OCEANBASE_FULL_USER_NAME));
             conf.set(HBASE_OCEANBASE_PASSWORD, props.getProperty(HBASE_OCEANBASE_PASSWORD));
+        }
+        // Some other useful property
+        for (Property property : Property.values()) {
+            String value = props.getProperty(property.getKey());
+            if (value != null) {
+                conf.set(property.getKey(), value);
+            }
         }
 
         try {
@@ -214,7 +233,7 @@ public class YcsbBench extends DB {
             throw new DBException(e);
         }
         if ((getProperties().getProperty("debug") != null)
-                && (getProperties().getProperty("debug").compareTo("true") == 0)) {
+            && (getProperties().getProperty("debug").compareTo("true") == 0)) {
             debug = true;
         }
         columnFamilyBytes = Bytes.toBytes(columnFamily);
