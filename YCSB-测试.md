@@ -115,6 +115,9 @@ workload 的配置是YCSB本身所携带的, 更多关于workload的描述可见
 
 执行什么操作或者是多少数据量都是由workload决定的, 当然你也可以通过其他方式(比如命令行一个一个输入)来传参数.
 
+注意:
+1. workload的requestdistribution可能会影响服务端的资源利用率(比如uniform/zipfian)
+
 ### 如何运行
 运行脚本位于 YCSB 文件夹下的 ``YCSB/bin`` 目录下, 我们只需通过脚本执行命令即可, 需要注意的是我们需要把 OBKV YCSB Client的参数通过命令行输入的形式带入, 这里写一个例子:
 ``` shell
