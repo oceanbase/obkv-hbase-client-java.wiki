@@ -51,7 +51,7 @@ mvn -pl com.yahoo.ycsb:core -am clean package -Dmaven.test.skip=true
 客户端我们已经完成了, 复制附录代码至 ``
 src/main/java/com/alipay/oceanbase/hbase/util/``.
 
-接着就是编写我们 obkv ycsb 客户端. 首先确保pom.xml文件中引入了assembly插件，如果没有的话需要在pom文件中增加：
+接着就是编写我们 obkv ycsb 客户端. 首先确保pom.xml文件中引入了assembly插件，如果没有的话需要在pom文件的build中增加：
 ```
 <plugin>
     <artifactId>maven-assembly-plugin</artifactId>
