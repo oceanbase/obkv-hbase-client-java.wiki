@@ -67,6 +67,11 @@ src/main/java/com/alipay/oceanbase/hbase/util/``.
 // 可以不带 -Drelease
 mvn assembly:assembly -Dmaven.test.skip=true -Drelease
 ```
+如果上述命令执行失败或者是windows或者过程中遇到了其他问题可以尝试如下命令：
+```
+// 在最新的plugin中需要使用single，windows平台因为参数识别原因，部分参数需要加引号
+mvn clean package assembly:single "-Dmaven.test.skip=true" "-Dcheckstyle.skip=true" -Drelease
+```
 顺利的话能得到打包出来的 OBKV YCSB 客户端 _**target/obkv-hbase-client-0.1.3-SNAPSHOT-jar-with-dependencies.jar**_, 后续我们将使用这个jar包来进行ycsb测试.
 ### 3. 修改 YCSB 脚本
 #### 获取 YCSB 脚本
