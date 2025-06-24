@@ -311,8 +311,8 @@ public class YcsbBench extends DB {
     @Override
     public Status scan(String table, String startkey, int recordcount, Set<String> fields,
                        Vector<HashMap<String, ByteIterator>> result) {
-                Scan scan = new Scan();
         try {
+            Scan scan = new Scan();
             scan.setCaching(recordcount);
             scan.setMaxVersions(1);
             scan.setStartRow(startkey.getBytes());
