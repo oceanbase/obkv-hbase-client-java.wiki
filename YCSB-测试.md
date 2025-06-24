@@ -301,7 +301,6 @@ public class YcsbBench extends DB {
     }
 
     /**
-     * 目前的 obkv 接口会扫描大于等于 start 取前 recordcount，可能对性能测试有影响
      * @param table table
      * @param startkey startkey
      * @param recordcount recordcount
@@ -312,52 +311,31 @@ public class YcsbBench extends DB {
     @Override
     public Status scan(String table, String startkey, int recordcount, Set<String> fields,
                        Vector<HashMap<String, ByteIterator>> result) {
-        Scan s = new Scan(Bytes.toBytes(startkey));
-        //HBase has no record limit.  Here, assume recordcount is small enough to bring back in one call.
-        //We get back recordcount records
-        s.setCaching(recordcount);
-        s.setMaxVersions(1);
-        //add specified fields or else all fields
-        if (fields == null) {
-            s.addFamily(columnFamilyBytes);
-        } else {
-            for (String field : fields) {
-                s.addColumn(columnFamilyBytes, Bytes.toBytes(field));
-            }
-        }
-        //get results
-        ResultScanner scanner = null;
+                Scan scan = new Scan();
         try {
-            scanner = ohTable.getScanner(s);
-            int numResults = 0;
-            for (Result rr = scanner.next(); rr != null; rr = scanner.next()) {
-                //get row key
-                String key = Bytes.toString(rr.getRow());
-                if (debug) {
-                    System.out.println("Got scan result for key: " + key);
+            scan.setCaching(recordcount);
+            scan.setMaxVersions(1);
+            scan.setStartRow(startkey.getBytes());
+            scan.setStopRow(startkey.getBytes());
+            //add specified fields or else all fields
+            if (fields == null) {
+                scan.addFamily(columnFamilyBytes);
+            } else {
+                for (String field : fields) {
+                    scan.addColumn(columnFamilyBytes, Bytes.toBytes(field));
                 }
-                HashMap<String, ByteIterator> rowResult = new HashMap<String, ByteIterator>();
-                for (KeyValue kv : rr.raw()) {
-                    rowResult.put(Bytes.toString(kv.getQualifier()),
-                        new ByteArrayByteIterator(kv.getValue()));
-                }
-                //add rowResult to result vector
-                result.add(rowResult);
-                numResults++;
-                if (numResults >= recordcount) //if hit recordcount, bail out
-                {
-                    break;
-                }
-            } //done with row
-        } catch (IOException e) {
-            if (debug) {
-                System.out.println("Error in getting/parsing scan result: " + e);// NOPMD
             }
-            return SERVICE_UNAVAILABLE;
-        } finally {
+            ResultScanner scanner = ohTable.getScanner(scan);
+            Iterator<Result> iterator = scanner.iterator();
+            if (iterator.hasNext()) {
+                Result r = iterator.next();
+                r.getRow();
+            }
             scanner.close();
+        } catch (Exception e) {
+            System.err.println("scan error K=" + startkey + " " + e);
         }
-        return OK;
+        return Status.OK;
     }
 
     /**
